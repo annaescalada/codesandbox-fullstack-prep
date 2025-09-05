@@ -31,9 +31,7 @@ if (token) {
 
 const authApi = {
   login: async (credentials: LoginCredentials): Promise<AuthResponse> => {
-    console.log('Logging in with credentials:', credentials);
     const response = await api.post('/auth/login', credentials);
-    console.log({response})
     return response.data;
   },
   register: async (data: RegisterData): Promise<AuthResponse> => {

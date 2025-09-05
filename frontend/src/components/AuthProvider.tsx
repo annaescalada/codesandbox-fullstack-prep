@@ -15,7 +15,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
                 setIsLoading(true);
                 try {
                     const response = await authApi.getProfile();
-                    setUser(response.user);
+                    setUser(response.data.user);
                 } catch (error) {
                     console.error('Token validation failed:', error);
                     setAuthToken(null);
@@ -34,8 +34,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setIsLoading(true);
         try {
             const response = await authApi.login({ email, password });
-            setUser(response.user);
-            setAuthToken(response.token);
+            setUser(response.data.user);
+            setAuthToken(response.data.token);
             console.log('Login successful:', response);
         } catch (error) {
             console.error('Login failed:', error);
@@ -49,8 +49,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setIsLoading(true);
         try {
             const response = await authApi.register({ name, email, password });
-            setUser(response.user);
-            setAuthToken(response.token);
+            console.log({response})
+            setUser(response.data.user);
+            setAuthToken(response.data.token);
             console.log('Registration successful:', response);
         } catch (error) {
             console.error('Registration failed:', error);
@@ -74,7 +75,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         register,
         logout
     }), [user, isLoading, isAuthenticated]);
-    
+
     return (
         <AuthContext.Provider value={contextValue}>
             {children}
