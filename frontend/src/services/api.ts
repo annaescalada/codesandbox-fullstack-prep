@@ -2,7 +2,7 @@
 import axios from 'axios';
 import type { AuthResponse, LoginCredentials, RegisterData } from '../types';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000/api';
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3001';
 
 // Create axios instance
 const api = axios.create({
@@ -31,15 +31,17 @@ if (token) {
 
 const authApi = {
   login: async (credentials: LoginCredentials): Promise<AuthResponse> => {
-    const response = await api.post('/users/login', credentials);
+    console.log('Logging in with credentials:', credentials);
+    const response = await api.post('/auth/login', credentials);
+    console.log({response})
     return response.data;
   },
   register: async (data: RegisterData): Promise<AuthResponse> => {
-    const response = await api.post('/users/register', data);
+    const response = await api.post('/auth/register', data);
     return response.data;
   },
   getProfile: async () => {
-    const response = await api.get('/users/profile');
+    const response = await api.get('/auth/profile');
     return response.data;
   },
   logout: async (): Promise<void> => {
