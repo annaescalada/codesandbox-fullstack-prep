@@ -1,25 +1,28 @@
+import { useState } from 'react';
 import { AuthProvider } from './components/AuthProvider';
 import { LoginForm } from './components/LoginForm';
+import { RegisterForm } from './components/RegisterForm';
 import { useAuth } from './hooks/useAuth';
 
 function AppContent() {
   const { isAuthenticated, user, logout } = useAuth();
+  const [isLoginMode, setIsLoginMode] = useState(true);
 
   if (isAuthenticated) {
     return (
-      <div className="min-h-screen bg-secondary-50 py-12 px-4">
+      <div className="min-h-screen bg-gray-50 py-12 px-4">
         <div className="max-w-md mx-auto">
-          <div className="card">
-            <div className="card-body text-center">
-              <h1 className="text-2xl font-bold text-secondary-900 mb-4">
+          <div className="bg-white shadow-lg rounded-lg">
+            <div className="p-8 text-center">
+              <h1 className="text-2xl font-bold text-gray-900 mb-4">
                 Welcome back, {user?.name}!
               </h1>
-              <p className="text-secondary-600 mb-6">
+              <p className="text-gray-600 mb-6">
                 You're successfully logged in.
               </p>
               <button 
                 onClick={logout}
-                className="btn-error"
+                className="w-full bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-md focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-all duration-200"
               >
                 Sign Out
               </button>
@@ -31,9 +34,13 @@ function AppContent() {
   }
 
   return (
-    <div className="min-h-screen bg-secondary-50 flex items-center justify-center py-12 px-4">
-      <LoginForm />
-    </div>
+    <>
+      {isLoginMode ? (
+        <LoginForm onSwitchToRegister={() => setIsLoginMode(false)} />
+      ) : (
+        <RegisterForm onSwitchToLogin={() => setIsLoginMode(true)} />
+      )}
+    </>
   );
 }
 
