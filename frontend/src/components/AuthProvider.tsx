@@ -1,4 +1,4 @@
-import { useState, useEffect, type ReactNode } from "react"
+import { useState, useEffect, type ReactNode, useMemo } from "react"
 import { AuthContext } from "../contexts/AuthContext"
 import type { User } from "../types";
 import authApi, { setAuthToken } from "../services/api";
@@ -66,8 +66,17 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         console.log('User logged out');
     };
 
+    const contextValue = useMemo(() => ({
+        user,
+        isLoading,
+        isAuthenticated,
+        login,
+        register,
+        logout
+    }), [user, isLoading, isAuthenticated]);
+    
     return (
-        <AuthContext.Provider value={{ user, isLoading, isAuthenticated, login, register, logout }}>
+        <AuthContext.Provider value={contextValue}>
             {children}
         </AuthContext.Provider>
     )
