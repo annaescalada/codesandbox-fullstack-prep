@@ -4,6 +4,7 @@ import helmet from "helmet";
 import { config } from "dotenv";
 import connectDB from "./config/database";
 import userRoutes from "./routes/user.routes";
+import { errorHandler } from "./middleware/errorHandler";
 
 // Load environment variables
 config();
@@ -20,7 +21,7 @@ app.use(helmet());
 app.use(cors());
 app.use(express.json());
 
-app.use("/api/auth", userRoutes);
+app.use("/auth", userRoutes);
 
 // Basic route
 app.get("/", (req, res) => {
@@ -31,6 +32,9 @@ app.get("/", (req, res) => {
 app.get("/health", (req, res) => {
   res.json({ status: "OK", timestamp: new Date().toISOString() });
 });
+
+// Error handling middleware (must be last)
+app.use(errorHandler);
 
 // Start server
 app.listen(PORT, () => {
