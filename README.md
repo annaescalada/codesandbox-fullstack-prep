@@ -132,17 +132,6 @@ Open [http://localhost:5173](http://localhost:5173) to view the app.
 - **Error Handling** - User-friendly error messages
 - **Loading States** - Smooth loading indicators
 
-## 📱 Screenshots
-
-### Login Form
-![Login Form](screenshots/login.png)
-
-### Register Form
-![Register Form](screenshots/register.png)
-
-### Dashboard
-![Dashboard](screenshots/dashboard.png)
-
 ## 🧪 Testing
 
 ```bash
