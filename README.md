@@ -2,17 +2,6 @@
 
 A modern, production-ready authentication system built with React, TypeScript, Node.js, and MongoDB. Features beautiful Stripe-inspired UI, JWT authentication, and comprehensive form validation.
 
-## ✨ Features
-
-- 🎨 **Beautiful UI** - Clean, Stripe-inspired design with Tailwind CSS
-- 🔒 **Secure Authentication** - JWT-based login/register system
-- ✅ **Form Validation** - React Hook Form + Zod schema validation
-- 🛡️ **Type Safety** - Full TypeScript implementation
-- 📱 **Responsive Design** - Mobile-first, works on all devices
-- ⚡ **Modern Stack** - Latest React, Node.js, and MongoDB
-- 🔧 **Error Handling** - Comprehensive error management
-- 🎯 **Clean Architecture** - Well-organized, maintainable code
-
 ## 🚀 Tech Stack
 
 ### Frontend
